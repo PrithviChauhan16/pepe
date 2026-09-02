@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PepeKun - Admin Product & Order Manager</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #9c51e0;
+    }
+
+    /* Navigation Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.25rem;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: #9c51e0;
+      border-bottom-color: #9c51e0;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Forms & Inputs */
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .row .field {
+      flex: 1;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      background: #9c51e0;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    /* Product Inventory List */
+    .product-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .img-group {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .img-group img {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      background: #f3e8ff;
+      color: #9c51e0;
+    }
+
+    .stock-tag {
+      font-weight: bold;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .stock-ok {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .stock-low {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .stock-out {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Orders Management Styles */
+    .order-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .status-badge {
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-verified {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-cancelled {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .order-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed #f1f5f9;
+    }
+
+    .status-select {
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <h1>Admin Dashboard</h1>
+      <a href="index.html" style="color: #64748b; text-decoration: none; font-weight: 600;">← Back to Shop</a>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="products-tab">➕ Manage Products</button>
+      <button class="tab-btn" data-tab="orders-tab">📦 User Orders</button>
+    </div>
+
+    <!-- TAB 1: PRODUCTS -->
+    <div id="products-tab" class="tab-content active">
+      <!-- Add Product Form -->
+      <div class="card">
+        <h2>Add New Plushie</h2>
+        <form id="form-add-product">
+          <div class="field">
+            <label for="title">Product Name</label>
+            <input type="text" id="title" required placeholder="e.g. Giant Pepe Plush" />
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="3" placeholder="Soft, fluffy, high quality..."></textarea>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="price">Price (₹)</label>
+              <input type="number" id="price" step="0.01" required placeholder="499" />
+            </div>
+
+            <div class="field">
+              <label for="stock">Stock Count</label>
+              <input type="number" id="stock" required value="10" />
+            </div>
+
+            <div class="field">
+              <label for="plush-type">Category</label>
+              <select id="plush-type">
+                <option value="TEDDY">Teddy</option>
+                <option value="KEYCHAIN">Keychain</option>
+                <option value="CUSTOM">Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="image-files">Product Photos (Select up to 4)</label>
+            <input type="file" id="image-files" accept="image/*" multiple required />
+            <small style="color: #64748b; display: block; margin-top: 0.3rem;">Hold Ctrl/Cmd to select multiple
+              files.</small>
+          </div>
+
+          <button type="submit" class="btn" id="btn-submit">Upload & Save Plushie</button>
+        </form>
+      </div>
+
+      <!-- Inventory List -->
+      <div class="card">
+        <h2>Current Inventory</h2>
+        <div id="product-list">Loading products...</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ORDERS MANAGEMENT -->
+    <div id="orders-tab" class="tab-content">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 style="margin: 0;">Customer Orders</h2>
+          <button class="btn" id="btn-refresh-orders" style="padding: 0.5rem 1rem;">🔄 Refresh</button>
+        </div>
+        <div id="orders-list">Loading orders...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase-client.js';
+    import { getCurrentUser } from './auth.js';
+
+    // --- TAB NAVIGATION SWITCHER ---
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', (e) => {
+        const targetTab = e.currentTarget.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        document.getElementById(targetTab)?.classList.add('active');
+        e.currentTarget.classList.add('active');
+
+        if (targetTab === 'orders-tab') {
+          loadOrders();
+        } else if (targetTab === 'products-tab') {
+          loadInventory();
+        }
+      });
+    });
+
+    async function checkAdminAccess() {
+      try {
+        const user = await getCurrentUser();
+        if (!user || user.profile?.role !== 'ADMIN') {
+          alert("Access Denied: Admin privileges required.");
+          window.location.href = './login.html';
+        }
+      } catch (err) {
+        console.warn("Admin check warning:", err.message);
+      }
+    }
+
+    // --- PRODUCT UPLOAD & INVENTORY LOGIC ---
+    async function uploadImages(files) {
+      if (files.length > 4) throw new Error("Maximum of 4 photos per plushie.");
+
+      const uploadPromises = Array.from(files).map(async (file) => {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
+        const filePath = `products/${fileName}`;
+
+        const { error } = await supabase.storage.from('product-images').upload(filePath, file);
+        if (error) throw error;
+
+        const { data } = supabase.storage.from('product-images').getPublicUrl(filePath);
+        return data.publicUrl;
+      });
+
+      return await Promise.all(uploadPromises);
+    }
+
+    document.getElementById('form-add-product').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.innerText = "Uploading Photos...";
+      submitBtn.disabled = true;
+
+      try {
+        const files = document.getElementById('image-files').files;
+        if (!files || files.length === 0) throw new Error("Please select at least one image.");
+
+        const imageUrls = await uploadImages(files);
+
+        const { error } = await supabase.from('products').insert([{
+          title: document.getElementById('title').value,
+          description: document.getElementById('description').value,
+          price: parseFloat(document.getElementById('price').value),
+          stock: parseInt(document.getElementById('stock').value),
+          plush_type: document.getElementById('plush-type').value,
+          images: imageUrls,
+          is_active: true
+        }]);
+
+        if (error) throw error;
+
+        alert("Plushie added successfully!");
+        document.getElementById('form-add-product').reset();
+        loadInventory();
+      } catch (err) {
+        alert("Error saving product: " + err.message);
+      } finally {
+        submitBtn.innerText = "Upload & Save Plushie";
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function loadInventory() {
+      const list = document.getElementById('product-list');
+      if (!list) return;
+
+      // Only fetch products where is_active is true
+      const { data: products, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        list.innerHTML = `<p style="color:red">Error loading inventory: ${error.message}</p>`;
+        return;
+      }
+
+      if (!products || products.length === 0) {
+        list.innerHTML = "<p>No active products in inventory.</p>";
+        return;
+      }
+
+      list.innerHTML = products.map(p => {
+        const productTitle = p.title || p.name || 'Untitled Product';
+        const productImages = p.images || (p.image_url ? [p.image_url] : []);
+        const stockCount = p.stock ?? 0;
+
+        let stockClass = 'stock-ok';
+        if (stockCount === 0) stockClass = 'stock-out';
+        else if (stockCount <= 3) stockClass = 'stock-low';
+
+        return `
+      <div class="product-list-item">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="img-group">
+            ${productImages.length > 0 ? productImages.map(img => `<img src="${img}" alt="${productTitle}" />`).join('') : '<div style="width:45px;height:45px;background:#e2e8f0;border-radius:6px;"></div>'}
+          </div>
+          <div>
+            <strong>${productTitle}</strong>
+            <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">
+              ₹${p.price} | Category: <span class="badge">${p.plush_type || 'GENERAL'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <span class="stock-tag ${stockClass}">
+            📦 Stock: ${stockCount} left
+          </span>
+          <button class="btn btn-danger" onclick="deleteProduct('${p.id}', '${productTitle.replace(/'/g, "\\'")}')">
+            🗑️ Delete
+          </button>
+        </div>
+      </div>
+    `;
+      }).join('');
+    }
+
+    // --- SUPABASE ORDERS MANAGEMENT LOGIC ---
+    async function loadOrders() {
+      const container = document.getElementById('orders-list');
+      if (!container) return;
+      container.innerHTML = "<p style='color: #64748b;'>Loading user orders...</p>";
+
+      try {
+        const { data: orders, error } = await supabase
+          .from('orders')
+          .select(`
+            *,
+            order_items (
+              id,
+              quantity,
+              price_at_purchase,
+              products ( title )
+            )
+          `)
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (!orders || orders.length === 0) {
+          container.innerHTML = "<p>No orders placed yet.</p>";
+          return;
+        }
+
+        renderOrders(orders);
+      } catch (err) {
+        container.innerHTML = `<p style="color:#e11d48;">Error fetching orders: ${err.message}</p>`;
+      }
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('orders-list');
+      container.innerHTML = orders.map(order => {
+        const dateStr = new Date(order.created_at).toLocaleString();
+        const address = order.shipping_address || {};
+        const proofUrl = order.payment_proof_url || order.screenshot_url;
+        const trackingUrl = order.shipping_link || '';
+
+        let badgeClass = 'status-pending';
+        const st = (order.status || '').toLowerCase();
+        if (st === 'verified' || st === 'completed' || st === 'shipped') badgeClass = 'status-verified';
+        if (st === 'cancelled') badgeClass = 'status-cancelled';
+
+        const itemsHtml = (order.order_items || []).map(item => `
+          <div class="item-row">
+            <span>${item.products?.title || 'Plushie'} × ${item.quantity}</span>
+            <strong>₹${((item.price_at_purchase || 0) * item.quantity).toFixed(2)}</strong>
+          </div>
+        `).join('') || '<div style="color:#94a3b8;">No items registered</div>';
+
+        return `
+          <div class="order-card" id="card-${order.id}">
+            <div class="order-header">
+              <div>
+                <strong>Order #${order.id.toString().slice(0, 8)}</strong>
+                <div style="font-size: 0.8rem; color: #94a3b8;">${dateStr}</div>
+              </div>
+              <span class="status-badge ${badgeClass}">${order.status || 'PENDING'}</span>
+            </div>
+
+            <div class="order-details">
+              <div>
+                <strong>📍 Shipping Address</strong>
+                <div>${address.recipient_name || 'N/A'}</div>
+                <div>📞 ${address.phone || 'N/A'}</div>
+                <div>🏠 ${address.address || 'N/A'}</div>
+              </div>
+
+              <div>
+                <strong>📦 Purchased Items</strong>
+                ${itemsHtml}
+              </div>
+
+              <div>
+                <strong>🖼️ Payment Proof</strong><br>
+                ${proofUrl ? `<a href="${proofUrl}" target="_blank" style="color: #9c51e0; font-weight: 600;">View Screenshot</a>` : '<span style="color:#94a3b8;">No proof uploaded</span>'}
+              </div>
+            </div>
+
+            <!-- Tracking / Shipping Link Form -->
+            <div style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; margin-bottom: 0.75rem;">
+              <label style="font-size: 0.8rem; font-weight: 700; color: #475569; display: block; margin-bottom: 0.3rem;">🚀 Shipping / Tracking Link:</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="url" id="tracking-${order.id}" value="${trackingUrl}" placeholder="https://courier.com/track/12345" style="flex: 1; padding: 0.4rem; border: 1px solid #cbd5e1; border-radius: 6px;" />
+                <button class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="saveShippingLink('${order.id}')">Save Link</button>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 0.75rem;">
+              <div>
+                <span style="font-size:0.85rem; font-weight:600; margin-right: 0.5rem;">Status:</span>
+                <select class="status-select" onchange="updateOrderStatus('${order.id}', this.value)">
+                  <option value="pending" ${st === 'pending' ? 'selected' : ''}>Pending</option>
+                  <option value="verified" ${st === 'verified' ? 'selected' : ''}>Verified</option>
+                  <option value="shipped" ${st === 'shipped' ? 'selected' : ''}>Shipped</option>
+                  <option value="completed" ${st === 'completed' ? 'selected' : ''}>Completed</option>
+                  <option value="cancelled" ${st === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+              </div>
+              <div style="font-size: 1.1rem; font-weight: 800; color: #9c51e0;">Total: ₹${parseFloat(order.total_amount || 0).toFixed(2)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- GLOBAL ACTIONS ---
+    window.deleteProduct = async (productId, title) => {
+      const confirmDelete = confirm(`Are you sure you want to delete "${title}"? It will be permanently hidden from both the shop and admin panel.`);
+      if (!confirmDelete) return;
+
+      try {
+        // Perform soft delete by setting is_active to false
+        const { error } = await supabase
+          .from('products')
+          .update({ is_active: false })
+          .eq('id', productId);
+
+        if (error) throw error;
+
+        alert(`Product "${title}" has been deleted successfully!`);
+        loadInventory(); // Instantly refreshes the UI without showing the item
+      } catch (err) {
+        alert("Failed to delete product: " + err.message);
+      }
+    };
+
+    window.saveShippingLink = async (orderId) => {
+      const linkInput = document.getElementById(`tracking-${orderId}`);
+      const shippingLink = linkInput ? linkInput.value.trim() : '';
+
+      if (!shippingLink) {
+        alert("Please enter a valid tracking link before saving.");
+        return;
+      }
+
+      try {
+        const { error } = await supabase
+          .from('orders')
+          .update({ shipping_link: shippingLink })
+          .eq('id', orderId);
+
+        if (error) throw error;
+
+        alert("Shipping link saved successfully!");
+        loadOrders();
+      } catch (err) {
+        alert("Failed to save shipping link: " + err.message);
+      }
+    };
+
+    window.updateOrderStatus = async (orderId, newStatus) => {
+      try {
+        const { error } = await supabase
+          .from('orders')
+          .update({ status: newStatus })
+          .eq('id', orderId);
+
+        if (error) throw error;
+        alert(`Order status updated to ${newStatus}`);
+        loadOrders();
+      } catch (err) {
+        alert("Failed to update status: " + err.message);
+      }
+    };
+
+    document.getElementById('btn-refresh-orders')?.addEventListener('click', loadOrders);
+
+    // Initial Execution
+    checkAdminAccess();
+    loadInventory();
+  </script>
+</body>
+
+</html>

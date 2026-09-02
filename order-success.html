@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed - HostelBuddy</title>
+  <style>
+    body { font-family: sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+    .card { background: white; padding: 3rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 450px; }
+    .icon { font-size: 4rem; margin-bottom: 1rem; }
+    h1 { color: #16a34a; margin: 0 0 0.5rem 0; }
+    p { color: #64748b; line-height: 1.5; }
+    .btn { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: #e63946; color: white; border-radius: 6px; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🎉</div>
+    <h1>Payment Successful!</h1>
+    <p>Your order has been placed and confirmed. Your friend will process the delivery shortly.</p>
+    <a href="index.html" class="btn">Continue Shopping</a>
+  </div>
+
+  <script>
+    // Clear cart stored in LocalStorage upon arriving at success screen
+    localStorage.removeItem('hostelbuddy_cart');
+  </script>
+</body>
+</html>

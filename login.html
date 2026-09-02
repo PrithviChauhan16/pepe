@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PepeKun - Welcome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #b57be8 0%, #e2c4ff 45%, #ffffff 100%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(147, 86, 214, 0.15);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .brand-header { margin-bottom: 1.5rem; }
+
+    .brand-logo {
+      height: 55px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      
+      transition: filter 0.3s ease;
+    }
+
+
+    .brand-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Tab Switcher */
+    .tab-container {
+      display: flex;
+      background: rgba(233, 213, 255, 0.5);
+      border-radius: 50px;
+      padding: 4px;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.6rem 0;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: color 0.3s ease;
+      z-index: 2;
+    }
+
+    .tab-btn.active { color: #9c51e0; }
+
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      background: #ffffff;
+      border-radius: 50px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1;
+    }
+
+    /* Forms Wrapper */
+    .forms-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .auth-form {
+      width: 100%;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.4s;
+    }
+
+    .auth-form.active-form {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .auth-form.inactive-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-30px);
+      pointer-events: none;
+    }
+
+    .auth-form.inactive-right {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(30px);
+      pointer-events: none;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.4rem;
+      margin-left: 0.2rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid #e9d5ff;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #ffffff;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #9c51e0;
+      box-shadow: 0 0 0 4px rgba(156, 81, 224, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 50px;
+      background: #9c51e0;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.6rem;
+      box-shadow: 0 8px 16px rgba(156, 81, 224, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background: #883ccb;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(156, 81, 224, 0.35);
+    }
+
+    .card-footer {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .card-footer button {
+      background: none;
+      border: none;
+      color: #9c51e0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0;
+    }
+
+    .card-footer button:hover { text-decoration: underline; }
+
+    .error-msg {
+      background: #ffe4e6;
+      color: #e11d48;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="brand-header">
+      <img src="pepe-black1.png" alt="PepeKun Logo" class="brand-logo" />
+      <p class="brand-subtitle" id="brand-subtitle">Log in to manage your cart & plushies</p>
+    </div>
+
+    <!-- Tab Toggle -->
+    <div class="tab-container">
+      <div class="tab-indicator" id="tab-indicator"></div>
+      <button type="button" class="tab-btn active" id="tab-login">Log In</button>
+      <button type="button" class="tab-btn" id="tab-signup">Sign Up</button>
+    </div>
+
+    <div id="error-message" class="error-msg"></div>
+
+    <div class="forms-wrapper">
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit-login">Sign In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form inactive-right">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="John Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="••••••••" minlength="6" required />
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit-signup">Create Account</button>
+      </form>
+    </div>
+
+    <div class="card-footer" id="card-footer">
+      <span id="footer-text">Don't have an account?</span> 
+      <button type="button" id="toggle-view-btn">Create one</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase-client.js';
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const tabIndicator = document.getElementById('tab-indicator');
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const subtitle = document.getElementById('brand-subtitle');
+    const footerText = document.getElementById('footer-text');
+    const toggleViewBtn = document.getElementById('toggle-view-btn');
+    const errorMsg = document.getElementById('error-message');
+
+    let currentView = 'login';
+
+    function switchView(view) {
+      currentView = view;
+      errorMsg.style.display = 'none';
+
+      if (view === 'signup') {
+        tabIndicator.style.transform = 'translateX(100%)';
+        tabLogin.classList.remove('active');
+        tabSignup.classList.add('active');
+
+        loginForm.className = 'auth-form inactive-left';
+        signupForm.className = 'auth-form active-form';
+
+        subtitle.innerText = 'Create an account to order plushies';
+        footerText.innerText = 'Already have an account?';
+        toggleViewBtn.innerText = 'Log In';
+      } else {
+        tabIndicator.style.transform = 'translateX(0)';
+        tabSignup.classList.remove('active');
+        tabLogin.classList.add('active');
+
+        signupForm.className = 'auth-form inactive-right';
+        loginForm.className = 'auth-form active-form';
+
+        subtitle.innerText = 'Log in to manage your cart & plushies';
+        footerText.innerText = "Don't have an account?";
+        toggleViewBtn.innerText = 'Create one';
+      }
+    }
+
+    // Event Listeners for Tab Switches
+    tabLogin.addEventListener('click', () => switchView('login'));
+    tabSignup.addEventListener('click', () => switchView('signup'));
+    toggleViewBtn.addEventListener('click', () => {
+      switchView(currentView === 'login' ? 'signup' : 'login');
+    });
+
+    // Login Form Submission
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('btn-submit-login');
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      errorMsg.style.display = 'none';
+      submitBtn.innerText = 'Signing in...';
+      submitBtn.disabled = true;
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorMsg.innerText = err.message;
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.innerText = 'Sign In';
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Signup Form Submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('btn-submit-signup');
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+
+      errorMsg.style.display = 'none';
+      submitBtn.innerText = 'Creating account...';
+      submitBtn.disabled = true;
+
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name }
+          }
+        });
+
+        if (error) throw error;
+
+        alert('Account created! Logging you in...');
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorMsg.innerText = err.message;
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.innerText = 'Create Account';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

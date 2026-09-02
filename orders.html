@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PepeKun - My Orders</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; margin: 0; padding: 2rem 1rem; color: #1e293b; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    h1 { color: #9c51e0; margin: 0; }
+    .back-btn { color: #64748b; text-decoration: none; font-weight: 600; }
+    
+    .order-card { background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem; margin-bottom: 1rem; }
+    
+    .status-badge { padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .status-pending { background: #fef3c7; color: #d97706; }
+    .status-verified { background: #dcfce7; color: #15803d; }
+    .status-shipped { background: #e0f2fe; color: #0369a1; }
+    .status-completed { background: #f3e8ff; color: #9c51e0; }
+    .status-cancelled { background: #ffe4e6; color: #e11d48; }
+
+    .item-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed #f1f5f9; font-size: 0.95rem; }
+    
+    .shipping-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .track-btn { background: #16a34a; color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; }
+    .track-btn:hover { background: #15803d; }
+
+    .empty-state { text-align: center; padding: 3rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>📦 My Orders</h1>
+      <a href="index.html" class="back-btn">← Back to Shop</a>
+    </header>
+
+    <div id="user-orders-list">
+      <div class="empty-state">Loading your order history...</div>
+    </div>
+  </div>
+
+  <script type="module">
+  import { supabase } from './supabase-client.js';
+  import { getCurrentUser } from './auth.js';
+
+  async function fetchUserOrders() {
+    const container = document.getElementById('user-orders-list');
+    const user = await getCurrentUser();
+
+    if (!user) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>Please log in to view your orders.</p>
+          <a href="login.html" style="color: #9c51e0; font-weight: bold;">Log In Here</a>
+        </div>`;
+      return;
+    }
+
+    try {
+      // Explicitly fetching * ensures shipping_link is retrieved
+      const { data: orders, error } = await supabase
+        .from('orders')
+        .select(`
+          *,
+          order_items (
+            id,
+            quantity,
+            price_at_purchase,
+            products ( title, images )
+          )
+        `)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      console.log("Fetched User Orders:", orders); // Check browser console (F12) to verify shipping_link exists!
+
+      if (!orders || orders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>You haven't placed any orders yet.</p>
+            <a href="index.html" style="color: #9c51e0; font-weight: bold;">Start Shopping</a>
+          </div>`;
+        return;
+      }
+
+      renderUserOrders(orders);
+    } catch (err) {
+      console.error("Order fetch error:", err);
+      container.innerHTML = `<div class="empty-state" style="color: #e11d48;">Error loading orders: ${err.message}</div>`;
+    }
+  }
+
+  function renderUserOrders(orders) {
+    const container = document.getElementById('user-orders-list');
+    container.innerHTML = orders.map(order => {
+      const dateStr = new Date(order.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' });
+      const st = (order.status || 'pending').toLowerCase();
+      
+      // Fallback check for different possible column names
+      const trackingUrl = order.shipping_link || order.tracking_link || order.tracking_url;
+
+      let badgeClass = 'status-pending';
+      if (st === 'verified') badgeClass = 'status-verified';
+      if (st === 'shipped') badgeClass = 'status-shipped';
+      if (st === 'completed') badgeClass = 'status-completed';
+      if (st === 'cancelled') badgeClass = 'status-cancelled';
+
+      const itemsHtml = (order.order_items || []).map(item => `
+        <div class="item-row">
+          <span>${item.products?.title || 'Plushie'} × ${item.quantity}</span>
+          <strong>₹${((item.price_at_purchase || 0) * item.quantity).toFixed(2)}</strong>
+        </div>
+      `).join('');
+
+      return `
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <strong style="font-size: 1.1rem;">Order #${order.id.toString().slice(0, 8)}</strong>
+              <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.2rem;">Placed on: ${dateStr}</div>
+            </div>
+            <span class="status-badge ${badgeClass}">${order.status || 'PENDING'}</span>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            ${itemsHtml}
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 0.75rem;">
+            <span style="color: #64748b; font-size: 0.9rem;">Total Paid</span>
+            <span style="font-size: 1.2rem; font-weight: 800; color: #9c51e0;">₹${parseFloat(order.total_amount || 0).toFixed(2)}</span>
+          </div>
+
+          ${trackingUrl ? `
+            <div class="shipping-box">
+              <div>
+                <strong style="color: #15803d; display: block; font-size: 0.9rem;">🚚 Package Shipped!</strong>
+                <span style="font-size: 0.8rem; color: #166534;">Your order is on the way. Click to track package.</span>
+              </div>
+              <a href="${trackingUrl}" target="_blank" rel="noopener noreferrer" class="track-btn">Track Order ↗</a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  fetchUserOrders();
+</script>
+</body>
+</html>

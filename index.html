@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>PepeKun - Cute Plushies & Soft Toys</title>
+  
+  <!-- Bolder, Cuter & Softer Fonts: Fredoka & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #9c51e0;
+      --primary-hover: #883ccb;
+      --primary-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --accent-pink: #f472b6;
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --text-dark: #1e1b4b;
+      --text-muted: #64748b;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --border-glass: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Smooth Scrolling Enable */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6, .cute-font {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #c48df6 0%, #e9d5ff 35%, #fbcfe8 70%, #ffffff 100%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: clamp(0.4rem, 1.5vw, 1rem);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Thicker & Bolder Sticky Glass Navbar Header */
+    .header-wrapper {
+      position: sticky;
+      top: 0.6rem;
+      z-index: 999;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 1.5rem auto;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 0.75rem 1.6rem;
+      box-shadow: 0 10px 35px rgba(168, 85, 247, 0.25), 0 0 15px rgba(192, 132, 252, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .header-wrapper.scrolled .navbar {
+      padding: 0.55rem 1.3rem;
+      min-height: 62px;
+      box-shadow: 0 12px 38px rgba(168, 85, 247, 0.32), 0 0 20px rgba(192, 132, 252, 0.3);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-brand:hover {
+      transform: scale(1.08);
+    }
+
+    /* Extra Pop & Bright Glow Logo */
+    .nav-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo-img:hover {
+      transform: scale(1.12) rotate(-3deg);
+
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: width 0.3s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--primary);
+      background: rgba(156, 81, 224, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .nav-item:hover::after {
+      width: 40%;
+    }
+
+    .admin-btn {
+      background: var(--primary-gradient);
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    }
+
+    .admin-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+    }
+
+    .nav-btn {
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: none;
+      box-shadow: 0 4px 14px rgba(156, 81, 224, 0.35);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 6px 18px rgba(156, 81, 224, 0.45);
+    }
+
+    .user-profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(156, 81, 224, 0.12);
+      border: 1.5px solid rgba(156, 81, 224, 0.25);
+      color: #6b21a8;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(156, 81, 224, 0.4);
+    }
+
+    .btn-logout {
+      background: rgba(225, 29, 72, 0.1);
+      color: #e11d48;
+      border: 1.5px solid rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-logout:hover {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(156, 81, 224, 0.12);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 0.4rem 0.65rem;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* Hero Banner */
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto 2rem auto;
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      max-height: 480px;
+      min-height: 200px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.22), 0 0 25px rgba(244, 114, 182, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .hero-container:hover .hero-image {
+      transform: scale(1.03);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem 3rem 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: #4c1d95;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+      scroll-margin-top: 90px;
+    }
+
+    /* Filters Container */
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.2rem;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      white-space: nowrap;
+      padding: 0.65rem 1.35rem;
+      border: 1.5px solid rgba(156, 81, 224, 0.25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #64748b;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.45);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* Standard Responsive Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.14), 0 4px 10px rgba(244, 114, 182, 0.08);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      padding: 0.5rem;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 22px 42px rgba(168, 85, 247, 0.28), 0 0 24px rgba(244, 114, 182, 0.3);
+      border-color: rgba(236, 72, 153, 0.4);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #fdf4ff 0%, #fae8ff 100%);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .product-card:hover img {
+      transform: scale(1.09) rotate(-1deg);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: #9333ea;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .product-info {
+      margin-top: 0.5rem;
+      padding: 1.1rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+      border: 1px solid rgba(168, 85, 247, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2e1065;
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    .product-price {
+      color: #8b5cf6;
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-family: 'Fredoka', cursive;
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-add:hover {
+      background: var(--accent-green-hover);
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Modal Styling */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25), 0 0 30px rgba(168, 85, 247, 0.3);
+      display: flex;
+      flex-direction: row;
+      max-height: 85vh;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.active .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      font-weight: 700;
+      color: #64748b;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.1);
+      background: #ffffff;
+    }
+
+    .modal-media {
+      flex: 1.2;
+      background: #f8fafc;
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: #2e1065;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .slider-btn:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 16px rgba(156, 81, 224, 0.3);
+    }
+
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slider-dot.active {
+      background: #ffffff;
+      width: 18px;
+      border-radius: 999px;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .modal-details {
+      flex: 1;
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      color: #331832;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-price {
+      font-size: 1.6rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-meta {
+      background: #fcf5ff;
+      border: 1px dashed rgba(156, 81, 224, 0.3);
+      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: #6b21a8;
+    }
+
+    /* Info Sections */
+    .info-section {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      border-radius: 36px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.15);
+      scroll-margin-top: 90px;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-card {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 24px;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(156, 81, 224, 0.22);
+      border-color: rgba(156, 81, 224, 0.3);
+    }
+
+    .about-card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Contact Links Section (New Big Logos Layout) */
+    .contact-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 1.8rem auto 0 auto;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      text-decoration: none;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 25px rgba(168, 85, 247, 0.12);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 18px 35px rgba(168, 85, 247, 0.25);
+    }
+
+    .contact-card.instagram {
+      background: linear-gradient(135deg, #fff5f8 0%, #ffeff7 100%);
+      border-color: rgba(236, 72, 153, 0.25);
+    }
+
+    .contact-card.email {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .contact-icon-large {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-card:hover .contact-icon-large {
+      transform: scale(1.12) rotate(4deg);
+    }
+
+    .contact-card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #2e1065;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-card-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #2e1065;
+      color: #f3e8ff;
+      border-radius: 36px 36px 0 0;
+      padding: 3.5rem 1.5rem 2rem 1.5rem;
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .footer-logo-img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.75rem;
+      filter: drop-shadow(0px 0px 14px rgba(192, 132, 252, 0.8)) drop-shadow(0px 0px 24px rgba(236, 72, 153, 0.5));
+      transition: transform 0.3s ease;
+    }
+
+    .footer-logo-img:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #d8b4fe;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive Mobile Media Queries */
+    @media (max-width: 768px) {
+      .menu-toggle { display: flex; }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        border-radius: 28px;
+        padding: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 16px 35px rgba(147, 86, 214, 0.25);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* Mobile Pinterest-Style Staggered 2-Column Grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .product-card {
+        border-radius: 22px;
+        padding: 0.35rem;
+      }
+
+      .product-img-wrapper {
+        height: 165px;
+        border-radius: 18px;
+      }
+
+      /* Stagger every second card to create a authentic Pinterest feel */
+      .product-card:nth-child(even) .product-img-wrapper {
+        height: 210px;
+      }
+
+      .badge-tag {
+        font-size: 0.6rem;
+        padding: 0.25rem 0.6rem;
+        top: 8px;
+        left: 8px;
+      }
+
+      .product-info {
+        padding: 0.75rem 0.6rem;
+        border-radius: 18px;
+        margin-top: 0.35rem;
+      }
+
+      .product-title {
+        font-size: 0.95rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .product-desc {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+        -webkit-line-clamp: 2;
+      }
+
+      .product-price {
+        font-size: 1.1rem;
+      }
+
+      .btn-add {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.75rem;
+      }
+
+      .modal-container {
+        flex-direction: column;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-media {
+        min-height: 250px;
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Glass Navbar Header -->
+  <div class="header-wrapper" id="header-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <img src="pepe-black1.png" alt="PepeKun Logo" class="nav-logo-img" />
+      </a>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+        <svg fill="none" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-item">Home</a></li>
+        <li><a href="#about-us" class="nav-item">About Us</a></li>
+        <li><a href="#contact-us" class="nav-item">Contact</a></li>
+        <li><a href="cart.html" class="nav-item">Cart</a></li>
+        
+        <li id="auth-nav-container" style="display: flex; gap: 0.5rem; align-items: center;">
+          <a href="login.html" class="nav-btn" id="auth-nav-btn">Log In</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Hero Banner Section -->
+  <section class="hero-container">
+    <img src="final banner.png" alt="PepeKun Banner" class="hero-image" />
+  </section>
+
+  <!-- Main Products Catalog -->
+  <div class="container">
+    <h2 class="section-title">Explore Soft Toys 🧸</h2>
+
+    <!-- Dynamic Category Filters -->
+    <div class="filters" id="filter-container">
+      <button class="filter-btn active" data-type="all">All Plushies</button>
+      <button class="filter-btn" data-type="TEDDY">Teddies</button>
+      <button class="filter-btn" data-type="KEYCHAIN">Keychains</button>
+      <button class="filter-btn" data-type="CUSTOM">Custom Plush</button>
+    </div>
+
+    <!-- Responsive Cards Grid (Mobile 2-Column Pinterest Style / Desktop Multi-Column Grid) -->
+    <div id="product-grid" class="product-grid">
+      <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">Loading cuteness...</div>
+    </div>
+
+    <!-- About Us Section -->
+    <section class="info-section" id="about-us">
+      <h2 class="section-title" style="text-align: center;">Why Choose PepeKun?</h2>
+      <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto;">We bring joy, warmth, and ultra-soft cuddles straight to your doorstep with our handmade premium plush collection.</p>
+
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">☁️</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Ultra-Soft Fabrics</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Made from hypoallergenic, child-safe cloud cotton materials.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🎁</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Perfect Gifting</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Custom gift wraps with personal messages included free.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🚀</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Express Delivery</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Fast and trackable nationwide shipping across Delhi NCR & beyond.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section (Updated Big Logos Grid) -->
+    <section class="info-section" id="contact-us">
+      <h2 class="section-title" style="text-align: center;">Get in Touch 💌</h2>
+      <p style="text-align: center; color: var(--text-muted);">Connect with us directly on Instagram or drop us an email anytime!</p>
+      
+      <div class="contact-links-grid">
+        <!-- Big Instagram Link Card -->
+        <a href="https://www.instagram.com/pepekun.toys?igsi=MWluZ2xpNnJvZXNhNg%3D%3D" target="_blank" rel="noopener noreferrer" class="contact-card instagram">
+          <svg class="contact-icon-large" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="url(#instagram-gradient)"/>
+            <defs>
+              <linearGradient id="instagram-gradient" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f09433"/>
+                <stop offset="0.25" stop-color="#e6683c"/>
+                <stop offset="0.5" stop-color="#dc2743"/>
+                <stop offset="0.75" stop-color="#cc2366"/>
+                <stop offset="1" stop-color="#bc1888"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="contact-card-title">Instagram</span>
+          <span class="contact-card-sub">@pepekun.toys</span>
+        </a>
+
+        <!-- Big Email Link Card -->
+        <a href="mailto:Enterprisesradhey@gamil.com" class="contact-card email">
+          <svg class="contact-icon-large" viewBox="0 0 24 24" fill="none" stroke="url(#email-gradient)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="4"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            <defs>
+              <linearGradient id="email-gradient" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="contact-card-title">Email Us</span>
+          <span class="contact-card-sub">Enterprisesradhey@gamil.com</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Horizontal Landscape Modal with Photo Gallery Slider -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close">&times;</button>
+      
+      <div class="modal-media">
+        <span class="gallery-counter" id="modal-gallery-counter">1 / 1</span>
+        <button class="slider-btn prev" id="modal-prev-btn" aria-label="Previous Image">‹</button>
+        <img src="" id="modal-img" alt="Product Image" />
+        <button class="slider-btn next" id="modal-next-btn" aria-label="Next Image">›</button>
+        <div class="slider-dots" id="modal-dots-container"></div>
+      </div>
+
+      <div class="modal-details">
+        <div>
+          <span class="badge-tag" id="modal-tag">Plushie</span>
+          <h2 class="modal-title cute-font" id="modal-title">Product Title</h2>
+          <div class="modal-price" id="modal-price">₹0</div>
+          <p class="modal-desc" id="modal-desc">Detailed item description goes here...</p>
+        </div>
+        <div>
+          <div class="modal-meta">
+            ✓ In Stock • High Quality Washable Fabric • Standard 3-Day Shipping
+          </div>
+          <button class="btn-add" id="modal-add-btn" style="width: 100%; padding: 0.85rem; font-size: 1rem;">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Footer with Pepe Logo Image -->
+  <footer>
+    <a href="index.html" style="display: inline-block;">
+      <img src="pepe-logo.png" alt="PepeKun Logo" class="footer-logo-img" />
+    </a>
+    <p style="font-size: 0.85rem; color: #c084fc;">Spreading smiles, one soft plushie at a time.</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="#contact-us">Contact</a></li>
+      <li><a href="cart.html">My Cart</a></li>
+    </ul>
+    <p style="font-size: 0.75rem; color: #a855f7;">&copy; 2026 PepeKun Soft Toys. All rights reserved.</p>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './supabase-client.js';
+    import { getCurrentUser, logout } from './auth.js';
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const authNavContainer = document.getElementById('auth-nav-container');
+    const modal = document.getElementById('product-modal');
+    const modalClose = document.getElementById('modal-close');
+    const headerWrapper = document.getElementById('header-wrapper');
+    
+    // Gallery Controls DOM
+    const modalImg = document.getElementById('modal-img');
+    const prevBtn = document.getElementById('modal-prev-btn');
+    const nextBtn = document.getElementById('modal-next-btn');
+    const dotsContainer = document.getElementById('modal-dots-container');
+    const galleryCounter = document.getElementById('modal-gallery-counter');
+
+    let allProducts = [];
+    let currentFilteredProducts = [];
+    
+    // Modal Image Gallery State
+    let activeModalImages = [];
+    let currentImageIndex = 0;
+
+    // Header Scroll Animation Effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        headerWrapper.classList.add('scrolled');
+      } else {
+        headerWrapper.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Navbar Drawer Toggle
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+    // Close Mobile Nav on Click
+    document.querySelectorAll('.nav-item').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Modal Handlers
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    // Modal Multiple Images Gallery Logic
+    function openModal(product) {
+      activeModalImages = Array.isArray(product.images) && product.images.length > 0
+        ? product.images
+        : ['https://via.placeholder.com/400'];
+
+      currentImageIndex = 0;
+      updateModalGallery();
+
+      document.getElementById('modal-title').textContent = product.title;
+      document.getElementById('modal-price').textContent = `₹${product.price}`;
+      document.getElementById('modal-desc').textContent = product.description || 'No detailed description specified for this soft toy.';
+      document.getElementById('modal-tag').textContent = product.plush_type || 'PLUSH';
+      
+      const modalAddBtn = document.getElementById('modal-add-btn');
+      modalAddBtn.onclick = () => {
+        window.addToCart(product.id);
+        closeModal();
+      };
+
+      modal.classList.add('active');
+    }
+
+    function updateModalGallery() {
+      modalImg.style.opacity = '0.3';
+      setTimeout(() => {
+        modalImg.src = activeModalImages[currentImageIndex];
+        modalImg.style.opacity = '1';
+      }, 100);
+
+      const total = activeModalImages.length;
+      galleryCounter.textContent = `${currentImageIndex + 1} / ${total}`;
+
+      if (total <= 1) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        dotsContainer.style.display = 'none';
+      } else {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+        dotsContainer.style.display = 'flex';
+
+        dotsContainer.innerHTML = activeModalImages.map((_, idx) => `
+          <span class="slider-dot ${idx === currentImageIndex ? 'active' : ''}" data-index="${idx}"></span>
+        `).join('');
+
+        dotsContainer.querySelectorAll('.slider-dot').forEach(dot => {
+          dot.addEventListener('click', (e) => {
+            currentImageIndex = parseInt(e.target.getAttribute('data-index'));
+            updateModalGallery();
+          });
+        });
+      }
+    }
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentImageIndex = (currentImageIndex - 1 + activeModalImages.length) % activeModalImages.length;
+      updateModalGallery();
+    });
+
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentImageIndex = (currentImageIndex + 1) % activeModalImages.length;
+      updateModalGallery();
+    });
+
+    // Auth & Navigation State
+    async function checkUserAuth() {
+      const currentUser = await getCurrentUser();
+      if (currentUser) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('role, full_name')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        const isAdmin = currentUser.user_metadata?.role === 'admin' || 
+                        profile?.role === 'ADMIN' || 
+                        currentUser.email?.endsWith('@admin.com');
+
+        const displayName = profile?.full_name || currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0];
+        const avatarInitial = displayName ? displayName.charAt(0).toUpperCase() : 'U';
+
+        let linksHtml = `
+          <div class="user-profile-badge">
+            <span class="user-avatar">${avatarInitial}</span>
+            <span>${displayName}</span>
+          </div>
+        `;
+
+        if (isAdmin) {
+          linksHtml += `<a href="products.html" class="nav-item admin-btn">Admin Panel</a>`;
+        } else {
+          linksHtml += `<a href="orders.html" class="nav-item">My Orders</a>`;
+        }
+
+        linksHtml += `<button class="nav-btn btn-logout" id="btn-logout">Logout</button>`;
+        authNavContainer.innerHTML = linksHtml;
+
+        document.getElementById('btn-logout').addEventListener('click', async () => {
+          if (typeof logout === 'function') await logout();
+          else await supabase.auth.signOut();
+          window.location.reload();
+        });
+      }
+    }
+
+    // Load Products from Supabase
+    async function loadProducts() {
+      const grid = document.getElementById('product-grid');
+
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#e11d48;">Error loading soft toys: ${error.message}</p>`;
+        return;
+      }
+
+      allProducts = data;
+      currentFilteredProducts = [...allProducts];
+      renderProducts(currentFilteredProducts);
+    }
+
+    // Responsive Product Cards Renderer
+    function renderProducts(products) {
+      const grid = document.getElementById('product-grid');
+
+      if (!products || products.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2rem;">No plushies found in this category!</div>`;
+        return;
+      }
+
+      grid.innerHTML = products.map(p => `
+        <div class="product-card" onclick="window.handleCardClick('${p.id}')">
+          <div class="product-img-wrapper">
+            <span class="badge-tag">${p.plush_type || 'Plush'}</span>
+            <img src="${p.images?.[0] || 'https://via.placeholder.com/300'}" alt="${p.title}" />
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title cute-font">${p.title}</h3>
+              <p class="product-desc">${p.description || 'Super soft plush toy.'}</p>
+            </div>
+            <div class="card-footer-row">
+              <span class="product-price">₹${p.price}</span>
+              <button class="btn-add" onclick="event.stopPropagation(); addToCart('${p.id}')">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.handleCardClick = (productId) => {
+      const product = allProducts.find(p => p.id === productId);
+      if (product) openModal(product);
+    };
+
+    // Add To Cart Method
+    window.addToCart = async (productId) => {
+      try {
+        const user = await getCurrentUser();
+        if (!user) {
+          alert("Please log in to add items to your cart!");
+          window.location.href = 'login.html';
+          return;
+        }
+
+        const product = allProducts.find(p => p.id === productId);
+
+        const { data: existingItem } = await supabase
+          .from('cart_items')
+          .select('id, quantity')
+          .eq('user_id', user.id)
+          .eq('product_id', productId)
+          .maybeSingle();
+
+        if (existingItem) {
+          await supabase
+            .from('cart_items')
+            .update({ quantity: existingItem.quantity + 1 })
+            .eq('id', existingItem.id);
+        } else {
+          await supabase
+            .from('cart_items')
+            .insert([{ user_id: user.id, product_id: productId, quantity: 1 }]);
+        }
+
+        alert(`Added "${product ? product.title : 'item'}" to your cart! 🧸`);
+      } catch (err) {
+        alert("Cart update error: " + err.message);
+      }
+    };
+
+    // Filter Buttons Switcher
+    document.getElementById('filter-container').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+
+      const type = e.target.getAttribute('data-type');
+      currentFilteredProducts = type === 'all' 
+        ? [...allProducts] 
+        : allProducts.filter(p => p.plush_type === type);
+
+      renderProducts(currentFilteredProducts);
+    });
+
+    // Initialize Page
+    checkUserAuth();
+    loadProducts();
+  </script>
+</body>
+</html>
